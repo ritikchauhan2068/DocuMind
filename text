@@ -1,0 +1,21 @@
+app=Fastapi()- create a class object which helps to represet our web application  
+@app → hamara FastAPI application
+.get() → GET request ka route define kar raha hai
+"/health" → URL path
+health_check() → request aane par execute hone wala function
+
+multipart- process file uploads
+Phir documents_router naam kyun use karte hain?
+
+Ye sirf variable ka naam hai. Python mein tum naam khud choose kar sakte ho.
+strip() kya karta hai?
+
+Extra spaces/newlines remove karta hai.
+
+FAISS do cheezein return karta hai:
+scores
+
+Similarity kitni hai? 
+indices
+
+Kaunsa stored vector mila?

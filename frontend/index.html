@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>DocuMind</title>
+
+    <link
+        rel="stylesheet"
+        href="style.css"
+    >
+</head>
+
+<body>
+
+    <div class="app">
+
+        <!-- Sidebar -->
+        <aside class="sidebar">
+
+            <div class="logo">
+                <div class="logo-icon">D</div>
+
+                <div>
+                    <h1>DocuMind</h1>
+                    <p>AI Document Assistant</p>
+                </div>
+            </div>
+
+
+            <div class="upload-section">
+
+                <h2>Documents</h2>
+
+                <label
+                    for="fileInput"
+                    class="upload-button"
+                >
+                    + Upload PDF
+                </label>
+
+                <input
+                    type="file"
+                    id="fileInput"
+                    accept=".pdf,application/pdf"
+                    hidden
+                >
+
+            </div>
+
+
+            <div
+                id="documentList"
+                class="document-list"
+            >
+                <p class="empty-text">
+                    No documents uploaded.
+                </p>
+            </div>
+
+        </aside>
+
+
+        <!-- Main -->
+        <main class="main">
+
+            <!-- Header -->
+            <header class="header">
+
+                <div>
+                    <h2 id="chatTitle">
+                        Select a document
+                    </h2>
+
+                    <p id="statusText">
+                        Upload a PDF to start chatting.
+                    </p>
+                </div>
+
+            </header>
+
+
+            <!-- Chat -->
+            <section
+                id="chatContainer"
+                class="chat-container"
+            >
+
+                <div
+                    id="welcomeMessage"
+                    class="welcome"
+                >
+
+                    <div class="welcome-icon">
+                        ✦
+                    </div>
+
+                    <h2>
+                        Chat with your document
+                    </h2>
+
+                    <p>
+                        Upload a PDF and ask questions
+                        about its content.
+                    </p>
+
+                </div>
+
+            </section>
+
+
+            <!-- Input -->
+            <div class="input-area">
+
+                <div class="input-wrapper">
+
+                    <textarea
+                        id="questionInput"
+                        placeholder="Ask something about your document..."
+                        rows="1"
+                        disabled
+                    ></textarea>
+
+                    <button
+                        id="sendButton"
+                        disabled
+                    >
+                        Send
+                    </button>
+
+                </div>
+
+                <p class="input-hint">
+                    DocuMind answers using information
+                    from your uploaded document.
+                </p>
+
+            </div>
+
+        </main>
+
+    </div>
+
+
+    <script src="app.js"></script>
+
+</body>
+
+</html>
