@@ -617,4 +617,4 @@ The implementation is intentionally kept understandable so that every component 
 
 **Status:** ✅ Basic RAG system working
 
-**Next milestone:** `V2 — Better Retrieval`
+**Next milestone:** `V2 — Better Retrieval (Going On)`
