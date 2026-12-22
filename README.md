@@ -119,6 +119,20 @@ npm run preview
 
 The build runs TypeScript checks before Vite creates the production bundle.
 
+## Deploy the frontend to Vercel
+
+The repository includes a root `vercel.json` that builds the Vite app from `frontend` and serves the single-page app routes. Import this GitHub repository in Vercel and deploy the `main` branch.
+
+Add this Vercel project environment variable before deploying:
+
+```env
+VITE_API_BASE=https://your-deployed-api.example.com
+```
+
+`VITE_API_BASE` is public frontend configuration, not a secret. It must point to a separately deployed FastAPI backend. Also configure the backend environment variable `CORS_ORIGINS` with the exact Vercel site origin, for example `https://your-project.vercel.app` (comma-separated if you use more than one origin).
+
+The FastAPI API is not deployed by this Vercel static frontend configuration. DocuMind uses FAISS and local runtime storage for document and execution data, so the backend needs a persistent host and disk. Deploy it to a service that supports Python, long-lived SSE responses, and persistent storage; configure the Gemini key and other required secrets there. Verify its `/health` endpoint before connecting Vercel. Do not put backend secrets in Vercel frontend variables.
+
 ## Main API areas
 
 FastAPI exposes routes for chat, documents, workflow execution, evaluations, and resource information. For the exact paths and request schemas, start the backend and inspect `/docs` rather than relying on a stale hand-maintained endpoint list.
