@@ -121,7 +121,7 @@ The build runs TypeScript checks before Vite creates the production bundle.
 
 ## Deploy the frontend to Vercel
 
-The repository includes a root `vercel.json` that builds the Vite app from `frontend` and serves the single-page app routes. Import this GitHub repository in Vercel and deploy the `main` branch.
+The frontend includes `frontend/vercel.json`, configured relative to Vercel's project root. In Vercel, set **Root Directory** to `frontend`, leave the build command and output directory at the values from `vercel.json`, and deploy the `main` branch.
 
 Add this Vercel project environment variable before deploying:
 
