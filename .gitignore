@@ -4,4 +4,8 @@ __pycache__/
 *.pyc
 
 uploads/
+storage/node_modules/
+
 storage/
+backend/storage/
+frontend/dist/

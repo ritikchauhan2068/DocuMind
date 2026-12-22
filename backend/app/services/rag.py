@@ -1,8 +1,9 @@
+from datetime import date
+
 from langchain_core.prompts import ChatPromptTemplate
 
-from app.services.embedding import EmbeddingService
+from app.services.embedding import EmbeddingService, get_embedding_service
 from app.services.llm import LLMService
-from datetime import date
 
 PROMPT = ChatPromptTemplate.from_template(
     """
@@ -68,39 +69,27 @@ ANSWER
 """
 )
 
+
 class RAGService:
 
-    def __init__(self, vector_store):
-
+    def __init__(
+        self,
+        vector_store,
+        embedding_service: EmbeddingService | None = None,
+        llm_service: LLMService | None = None,
+    ):
         self.vector_store = vector_store
-
-        self.embedding_service = EmbeddingService()
-
-        self.llm_service = LLMService()
-
+        self.embedding_service = embedding_service or get_embedding_service()
+        self.llm_service = llm_service or LLMService()
 
     def answer(
         self,
         question: str,
-        document_id: str,
+        document_id: str | None = None,
         history: str = "",
         top_k: int = 5,
     ):
-
-        # ----------------------------------------
-        # 1. Convert question into embedding
-        # ----------------------------------------
-
-        query_embedding = (
-            self.embedding_service.embed_text(
-                question
-            )
-        )
-
-
-        # ----------------------------------------
-        # 2. Search relevant document chunks
-        # ----------------------------------------
+        query_embedding = self.embedding_service.embed_text(question)
 
         results = self.vector_store.search(
             query_embedding=query_embedding,
@@ -108,13 +97,7 @@ class RAGService:
             document_id=document_id,
         )
 
-
-        # ----------------------------------------
-        # 3. Nothing relevant found
-        # ----------------------------------------
-
         if not results:
-
             return {
                 "answer": (
                     "I couldn't find relevant information "
@@ -123,45 +106,14 @@ class RAGService:
                 "sources": [],
             }
 
-
-        # ----------------------------------------
-        # 4. Build clean context
-        # ----------------------------------------
-
         context_parts = []
-
         for result in results:
-
             metadata = result["metadata"]
+            page = metadata.get("page", "Unknown")
+            text = metadata.get("text", "")
+            context_parts.append(f"\nPage: {page}\n\n{text}\n")
 
-            page = metadata.get(
-                "page",
-                "Unknown"
-            )
-
-            text = metadata.get(
-                "text",
-                ""
-            )
-
-            context_parts.append(
-                f"""
-Page: {page}
-
-{text}
-"""
-            )
-
-
-        context = "\n---\n".join(
-            context_parts
-        )
-
-
-        # ----------------------------------------
-        # 5. Create prompt
-        # ----------------------------------------
-
+        context = "\n---\n".join(context_parts)
         current_date = date.today().strftime("%B %d, %Y")
 
         prompt = PROMPT.format(
@@ -170,37 +122,15 @@ Page: {page}
             question=question,
         )
 
-
-        # ----------------------------------------
-        # 6. Ask LLM
-        # ----------------------------------------
-
-        answer = self.llm_service.generate(
-            prompt
-        )
-
-
-        # ----------------------------------------
-        # 7. Remove duplicate source pages
-        # ----------------------------------------
+        answer = self.llm_service.generate(prompt)
 
         unique_sources = []
-
         seen_pages = set()
-
         for result in results:
-
             metadata = result["metadata"]
-
-            page = metadata.get(
-                "page",
-                "Unknown"
-            )
-
+            page = metadata.get("page", "Unknown")
             if page not in seen_pages:
-
                 seen_pages.add(page)
-
                 unique_sources.append(
                     {
                         "page": page,
@@ -208,13 +138,7 @@ Page: {page}
                     }
                 )
 
-
-        # ----------------------------------------
-        # 8. Return answer
-        # ----------------------------------------
-
         return {
             "answer": answer.strip(),
-
             "sources": unique_sources,
         }
