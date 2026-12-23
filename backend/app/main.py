@@ -29,6 +29,7 @@ configured_origins = [
     for origin in os.getenv("CORS_ORIGINS", "").split(",")
     if origin.strip()
 ]
+configured_origins.append("https://documind-two-peach.vercel.app")
 
 app.add_middleware(
     CORSMiddleware,
